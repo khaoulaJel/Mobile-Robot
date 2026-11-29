@@ -1,0 +1,3 @@
+[INFO] [1795871643.234519890] [p_controller]: p_controller: odom /diff_cont/odom, map (none: odometry frame), command /cmd_vel_tracker
+[INFO] [1795871643.237075597] [p_controller]: wheel odometry received
+[INFO] [1795871644.299441826] [p_controller]: new reference: heading 32.2 deg

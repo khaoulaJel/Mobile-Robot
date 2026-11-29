@@ -8,6 +8,12 @@
     /reference       geometry_msgs/PoseStamped   go to (x, y) in the map frame and finish with that heading
     -> <cmd_topic>   geometry_msgs/Twist         (/cmd_vel_tracker: the joystick overrides it in the professor's twist_mux)
 
+The reference can also be given as a PARAMETER, with no topic message at all:
+    -p target_yaw:=1.5708        heading (rad; with -p use_degrees:=true:  -p target_yaw:=90)
+    -p target_distance:=0.3      or a straight drive (m)
+It starts target_delay seconds (default 3) after the robot's state is received, so that Ctrl+C can still cancel it.
+"ros2 param set /p_controller target_yaw 0.0" gives a new target while it runs. A topic message also replaces it.
+
 The newest reference wins; before the first one the node sends zero. It also sends zero when the odometry is older than
 state_timeout, until the first map pose has been paired with the odometry, and when it is shut down.
 Coefficients are the parameters heading.<name> and linear.<name> (names and meaning: SERVO_DEFAULTS in servo.py); they can be
@@ -22,7 +28,7 @@ import time
 import rclpy
 from geometry_msgs.msg import PoseStamped, Twist
 from nav_msgs.msg import Odometry
-from rcl_interfaces.msg import SetParametersResult
+from rcl_interfaces.msg import ParameterDescriptor, SetParametersResult
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
@@ -58,6 +64,10 @@ class PController(Node):
         d('face_tolerance', 0.12)             # rad   turn to the point this well before driving
         d('position_tolerance', 0.02)         # m
         d('log_csv', '')
+        any_number = ParameterDescriptor(dynamic_typing=True)     # "90" and "1.5708" are both accepted
+        d('target_yaw', math.nan, any_number)       # reference given as a parameter (nan = none)
+        d('target_distance', math.nan, any_number)  # m, straight drive
+        d('target_delay', 3.0)                      # s   warning time before a parameter reference starts moving
         for axis, defaults in AXES.items():
             for key, val in defaults.items():
                 d(f'{axis}.{key}', val)
@@ -87,6 +97,15 @@ class PController(Node):
             self.log.writerow(['t', 'x', 'y', 'yaw', 'v', 'w', 'cmd_v', 'cmd_w', 'kind', 'ref', 'error', 'heading_state',
                                'u_min', 'lead', 'gain', 'linear_u_min', 'linear_lead'])
         self.t0 = time.monotonic()
+
+        yaw, dist = float(g('target_yaw')), float(g('target_distance'))
+        if math.isfinite(yaw) and math.isfinite(dist):
+            raise ValueError('give target_yaw OR target_distance, not both')
+        if math.isfinite(dist) and abs(dist) > 5.0:
+            raise ValueError('target_distance must be at most 5 m')
+        self.pending = ('yaw', yaw) if math.isfinite(yaw) else (('x', dist) if math.isfinite(dist) else None)
+        self.target_delay = max(0.0, float(g('target_delay')))
+        self.ready_since = None
 
         self.cmd_pub = self.create_publisher(Twist, g('cmd_topic'), 10)
         self.create_subscription(Odometry, g('odom_topic'), self.on_odom, qos_profile_sensor_data)
@@ -120,8 +139,15 @@ class PController(Node):
         elif self.fusion.rejected % 50 == 1:
             self.get_logger().warn('map pose cannot be matched to the odometry by time stamp (are both stamped with the same clock?)')
 
+    def parameter_reference(self, kind, value):
+        if kind == 'x':
+            self.on_ref_x(Float64(data=float(value)))
+        else:
+            self.on_ref_yaw(Float64(data=float(value)))
+
     def _accept(self, kind, ref, text):
         self.kind, self.ref, self.new_ref = kind, ref, True
+        self.pending = None                   # a newer reference cancels a parameter target that has not started
         self.get_logger().info(f'new reference: {text}')
 
     def on_ref_yaw(self, m):
@@ -143,6 +169,14 @@ class PController(Node):
 
     def on_parameters(self, params):
         for p in params:
+            if p.name in ('target_yaw', 'target_distance'):
+                if isinstance(p.value, bool) or not isinstance(p.value, (int, float)):
+                    return SetParametersResult(successful=False, reason=f'{p.name} must be a number')
+                if math.isfinite(p.value):
+                    if p.name == 'target_distance' and abs(p.value) > 5.0:
+                        return SetParametersResult(successful=False, reason='target_distance must be at most 5 m')
+                    self.parameter_reference('x' if p.name == 'target_distance' else 'yaw', p.value)
+                continue
             axis, _, key = p.name.partition('.')
             if axis in AXES and key in AXES[axis]:
                 servo = self.servo.heading if axis == 'heading' else self.servo.linear
@@ -227,6 +261,15 @@ class PController(Node):
         if self.fusion.use_map and now - self.map_wall > self.map_warn_after:
             self.get_logger().warn('no recent map pose: continuing on wheel odometry (drift is not corrected)', throttle_duration_sec=5.0)
         pose, v, w = self.fusion.state()
+        if self.pending:
+            kind, value = self.pending
+            if self.ready_since is None:
+                self.ready_since = now
+                what = f'drive {value:+.3f} m' if kind == 'x' else f'turn to heading {value:g} {"deg" if self.degrees else "rad"}'
+                self.get_logger().warn(f'TARGET from the parameters: {what}. The robot MOVES in {self.target_delay:.0f} s. '
+                                       'Ctrl+C cancels.')
+            if now - self.ready_since >= self.target_delay:
+                self.parameter_reference(kind, value)
         if self.kind is None:
             self.publish(0.0, 0.0)
             return

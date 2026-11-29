@@ -1,0 +1,5 @@
+[INFO] [1795873459.785073642] [reference_controller]: reference_controller: reference /reference (pose) / /reference_yaw (yaw), state /diff_cont/odom, command /cmd_vel_tracker
+[INFO] [1795873460.277663030] [reference_controller]: state input: /diff_cont/odom as nav_msgs/msg/Odometry
+[INFO] [1795873460.284783946] [reference_controller]: state frame_id = "odom"
+[INFO] [1795873460.327232090] [reference_controller]: first state x=0.233 y=0.096 yaw=-0.2 deg
+[INFO] [1795873461.392443297] [reference_controller]: new yaw reference 90.0 deg

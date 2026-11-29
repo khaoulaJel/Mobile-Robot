@@ -1,0 +1,38 @@
+[INFO] [1795956017.420944349] [p_controller]: p_controller: odom /diff_cont/odom, map (none: odometry frame), command /cmd_vel_tracker
+[INFO] [1795956017.481237622] [p_controller]: wheel odometry received
+[INFO] [1795956017.650917158] [p_controller]: new reference: pose x=-0.557 y=0.595 heading=-177.5 deg
+[INFO] [1795956025.605432779] [p_controller]: ARRIVED: position error 0.4 cm, heading error -0.23 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.11 s
+[INFO] [1795956025.648255396] [p_controller]: new reference: pose x=-0.692 y=0.589 heading=148.7 deg
+[INFO] [1795956036.004488230] [p_controller]: ARRIVED: position error 0.2 cm, heading error -0.00 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.11 s
+[INFO] [1795956036.037897725] [p_controller]: new reference: pose x=-0.802 y=0.656 heading=82.5 deg
+[INFO] [1795956048.105773746] [p_controller]: ARRIVED: position error 1.1 cm, heading error -0.03 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956048.144983650] [p_controller]: new reference: pose x=-0.785 y=0.787 heading=55.1 deg
+[INFO] [1795956059.054507867] [p_controller]: ARRIVED: position error 0.2 cm, heading error +0.25 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956059.072056871] [p_controller]: new reference: pose x=-0.707 y=0.899 heading=26.6 deg
+[INFO] [1795956066.304707159] [p_controller]: ARRIVED: position error 0.6 cm, heading error -0.20 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956066.324764047] [p_controller]: new reference: pose x=-0.588 y=0.958 heading=-40.3 deg
+[INFO] [1795956071.255211703] [p_controller]: ARRIVED: position error 0.3 cm, heading error -0.14 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956071.290107281] [p_controller]: new reference: pose x=-0.490 y=0.875 heading=-72.2 deg
+[INFO] [1795956079.354582717] [p_controller]: ARRIVED: position error 0.4 cm, heading error +0.23 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956079.393632062] [p_controller]: new reference: pose x=-0.448 y=0.745 heading=-78.8 deg
+[INFO] [1795956086.204843417] [p_controller]: ARRIVED: position error 0.3 cm, heading error +0.03 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956086.230600513] [p_controller]: new reference: pose x=-0.421 y=0.610 heading=-78.5 deg
+[INFO] [1795956089.304911803] [p_controller]: ARRIVED: position error 0.1 cm, heading error +0.16 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956089.382357144] [p_controller]: new reference: pose x=-0.394 y=0.477 heading=-71.0 deg
+[INFO] [1795956093.304701415] [p_controller]: ARRIVED: position error 0.2 cm, heading error +0.00 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956093.329360910] [p_controller]: new reference: pose x=-0.350 y=0.350 heading=-34.6 deg
+[INFO] [1795956103.654949780] [p_controller]: ARRIVED: position error 0.7 cm, heading error -0.21 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956103.702040374] [p_controller]: new reference: pose x=-0.245 y=0.277 heading=30.6 deg
+[INFO] [1795956109.455123922] [p_controller]: ARRIVED: position error 0.6 cm, heading error -0.11 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956109.477601842] [p_controller]: new reference: pose x=-0.129 y=0.345 heading=57.0 deg
+[INFO] [1795956117.554612479] [p_controller]: ARRIVED: position error 0.4 cm, heading error +0.04 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956117.577268475] [p_controller]: new reference: pose x=-0.055 y=0.459 heading=87.1 deg
+[INFO] [1795956122.704635606] [p_controller]: ARRIVED: position error 0.6 cm, heading error -0.20 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956122.762484413] [p_controller]: new reference: pose x=-0.049 y=0.591 heading=154.7 deg
+[INFO] [1795956127.705391507] [p_controller]: ARRIVED: position error 0.3 cm, heading error -0.15 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956127.762415299] [p_controller]: new reference: pose x=-0.166 y=0.647 heading=-176.3 deg
+[INFO] [1795956132.904933703] [p_controller]: ARRIVED: position error 0.1 cm, heading error +0.20 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956132.928359096] [p_controller]: new reference: pose x=-0.301 y=0.638 heading=-170.3 deg
+[INFO] [1795956137.705002291] [p_controller]: ARRIVED: position error 0.2 cm, heading error +0.20 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s
+[INFO] [1795956137.731137492] [p_controller]: new reference: pose x=-0.423 y=0.617 heading=-169.6 deg
+[INFO] [1795956142.255187853] [p_controller]: ARRIVED: position error 0.2 cm, heading error -0.24 deg | learned: turn minimum 0.300 rad/s, coasting 0.12 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.10 s

@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<package format="3"><name>cc_wheel_odometry</name><version>1.0.0</version><description>Publish wheel odometry TF and global robot pose without IMU or EKF</description><maintainer email="maintainer@example.com">maintainer</maintainer><license>Apache-2.0</license><buildtool_depend>ament_cmake</buildtool_depend><exec_depend>rclpy</exec_depend><exec_depend>nav_msgs</exec_depend><exec_depend>geometry_msgs</exec_depend><exec_depend>tf2_ros</exec_depend><export><build_type>ament_cmake</build_type></export></package>

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.8)
+project(cc_wheel_odometry)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS scripts/wheel_odom_tf.py scripts/tf_to_pose.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

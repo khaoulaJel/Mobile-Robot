@@ -8,9 +8,21 @@ Controllers for a two-wheeled differential-drive robot, written for ROS 2 Humble
 
 plus the tools to tune, test and commission them in simulation (a Python model and Gazebo) and on the real robot.
 
-> **Status:** on the real robot (wheel odometry, no LiDAR yet) the heading controller `p_controller` reached pi/2 **12 of 12 times under 1 deg**
-> (mean 0.125 deg, worst 0.22 deg, as measured by odometry; plain P without deadband compensation: 0 of 6). Newer settings, drives
-> and all path results are **simulation only** until run on the robot. **Test day: `docs/test_day.md`** (one guided command).
+> **Team setup (run it like we do): [`docs/team_setup.md`](docs/team_setup.md).** Test day guide: `docs/test_day.md`.
+>
+> **Real robot, 2026-11-29 (all numbers by wheel odometry).** pi/2: 5 of 5 under 1 deg (mean 0.13, worst 0.26). Straight drives
+> within 0.4 cm. 17 path runs, all completed, every final heading within 0.28 deg. Which path controller depends on the shape:
+>
+> | path error rms / max (cm) | square (2 runs) | triangle | rectangle | 1 m circle | figure-eight |
+> | --- | --- | --- | --- | --- | --- |
+> | `p_servo` | **0.45-0.56 / 1.05-1.06** | **0.50 / 0.95** | **0.43 / 0.88** | 0.23 / 0.66 (1 run) | 0.40 / 2.16 |
+> | `pure_pursuit` | 0.52-0.60 / 1.23-1.69 | 0.62 / 1.63 | 0.76 / 1.99 | **0.08-0.09 / 0.17-0.27** (2) | **0.15 / 0.36** |
+>
+> **Corners: `p_servo`. Curves: `pure_pursuit`** (also 4-5 times faster there). Shapes marked without a count have ONE run.
+> The LiDAR map, used only as a check, differed by a few centimetres (and jumped about 30 cm once while the wheels did not move):
+> the odometry numbers are not physical accuracy. Report: `results/real_robot/logbook/report.html`.
+>
+> One unit test (symbolic: one lap) currently fails with the newly measured driving speed; see `docs/team_setup.md`.
 
 ## What is implemented
 
@@ -42,7 +54,7 @@ src/lab3_controllers/
   test/               unit and regression tests (pytest)
   tools/              model and simulation tools, tuning, measurement, acceptance suite (run_all.sh)
 pi_ws/src/             Raspberry Pi workspace (course material): articubot_one (hardware.launch.py), diffdrive_arduino, ldlidar_stl_ros2
-laptop_ws/             laptop workspace (course material): run_desktop.sh, EKF, SLAM, twist_mux, joystick, RViz
+laptop_ws/             laptop workspace (course material, the version in use): run_desktop.sh, wheel-odometry TF, SLAM, twist_mux, joystick, RViz
 docs/                 controllers.md, symbolic_control.md, real_robot.md
 results/              generated result tables (lab robot model, symbolic model)
 ```
@@ -81,7 +93,7 @@ Presets (`config:=...` on the yaw and motion launch files):
 
 ```
 Raspberry Pi   pi_ws/       robot driver: Arduino wheels, encoders, lidar        ros2 launch articubot_one hardware.launch.py
-Laptop         laptop_ws/   robot_description, EKF, SLAM, twist_mux, joystick   ./run_desktop.sh      (install_dependencies.sh, build.sh first)
+Laptop         laptop_ws/   robot_description, SLAM, twist_mux, joystick        ./run_desktop.sh      (set up by tools/team_setup.sh)
 Laptop         this repo    OUR controllers (publish /cmd_vel_tracker)           ros2 launch lab3_controllers motion.launch.py config:=hardware.yaml use_sim_time:=false
 ```
 

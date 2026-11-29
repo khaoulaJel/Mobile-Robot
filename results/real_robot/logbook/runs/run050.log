@@ -1,0 +1,7 @@
+[INFO] [1795954207.172344432] [p_controller]: p_controller: odom /diff_cont/odom, map /robot_pose, command /cmd_vel_tracker
+[INFO] [1795954207.175161148] [p_controller]: wheel odometry received
+[INFO] [1795954207.177039056] [p_controller]: map frame locked: x=0.324 y=-0.010 heading=70.6 deg
+[INFO] [1795954208.196788846] [p_controller]: new reference: drive +0.200 m along the present heading
+[WARN] [1795954211.396686200] [p_controller]: no recent map pose: continuing on wheel odometry (drift is not corrected)
+[INFO] [1795954214.246945558] [p_controller]: ARRIVED: travelled 0.204 m of 0.200 m (error -0.4 cm, sideways +0.2 cm) | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.11 s
+[WARN] [1795954216.446924264] [p_controller]: no recent map pose: continuing on wheel odometry (drift is not corrected)

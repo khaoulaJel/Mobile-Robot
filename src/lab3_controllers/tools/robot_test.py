@@ -361,9 +361,15 @@ def run_test(a, folder):
         controller = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
                                       preexec_fn=die_with_parent)
 
+        seen_log = ['']
+
         def said(text):
-            with open(base + '.log', errors='replace') as f:
-                return text in f.read()
+            try:                                   # the Windows drive can refuse a read while the file is being written
+                with open(base + '.log', errors='replace') as f:
+                    seen_log[0] = f.read()
+            except OSError:
+                pass                               # keep what was read last; the next cycle reads it again
+            return text in seen_log[0]
 
         if frame == 'map':
             state['fusion'] = MapOdomFusion(use_map=True)
@@ -522,6 +528,8 @@ def try_report(folder):
 
 def run_suite(a, folder):
     import copy
+    if a.frame == 'auto':          # ONE frame for a whole series (auto per run once mixed the map and odometry frames)
+        a.frame = 'odom'
     if a.test == 'pi2':
         plan = pi2_plan(a.compare) * max(1, a.repeat)
     else:

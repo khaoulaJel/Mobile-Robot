@@ -1,0 +1,4 @@
+[INFO] [1795954299.231635607] [p_controller]: p_controller: odom /diff_cont/odom, map (none: odometry frame), command /cmd_vel_tracker
+[INFO] [1795954299.245722109] [p_controller]: wheel odometry received
+[INFO] [1795954300.259949491] [p_controller]: new reference: drive +0.400 m along the present heading
+[INFO] [1795954311.065836533] [p_controller]: ARRIVED: travelled 0.400 m of 0.400 m (error -0.0 cm, sideways +0.2 cm) | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.11 s

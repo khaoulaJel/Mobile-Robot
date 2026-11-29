@@ -1,0 +1,19 @@
+{
+  "turn": {
+    "dead_fix": 0.0625,
+    "dead_len": 0.01,
+    "gain": 1.07
+  },
+  "drive": {
+    "dead_fix": 0.095,
+    "dead_len": 0.00688,
+    "gain": 1.15
+  },
+  "dead_same": 0.11,
+  "deadband": 0.005,
+  "tau": 0.04,
+  "measured": {
+    "turn": true,
+    "drive": true
+  }
+}

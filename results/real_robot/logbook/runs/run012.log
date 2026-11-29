@@ -1,0 +1,4 @@
+[INFO] [1795873146.475630235] [p_controller]: p_controller: odom /diff_cont/odom, map (none: odometry frame), command /cmd_vel_tracker
+[INFO] [1795873146.498599561] [p_controller]: wheel odometry received
+[INFO] [1795873147.539117220] [p_controller]: new reference: heading 150.0 deg
+[INFO] [1795873150.117405362] [p_controller]: ARRIVED: heading 150.25 deg, error -0.25 deg | learned: turn minimum 0.300 rad/s, coasting 0.11 s, gain 1.00; drive minimum 0.057 m/s, coasting 1.08 s

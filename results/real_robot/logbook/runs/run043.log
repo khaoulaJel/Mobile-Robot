@@ -1,0 +1,12 @@
+[INFO] [1795953367.354749328] [p_controller]: p_controller: odom /diff_cont/odom, map /robot_pose, command /cmd_vel_tracker
+[INFO] [1795953367.368556085] [p_controller]: wheel odometry received
+[WARN] [1795953367.387897796] [p_controller]: waiting for the first map pose (is the LiDAR running?)
+[WARN] [1795953372.388450403] [p_controller]: waiting for the first map pose (is the LiDAR running?)
+[WARN] [1795953377.437901995] [p_controller]: waiting for the first map pose (is the LiDAR running?)
+[WARN] [1795953382.487916703] [p_controller]: waiting for the first map pose (is the LiDAR running?)
+[WARN] [1795953387.537883865] [p_controller]: waiting for the first map pose (is the LiDAR running?)
+[WARN] [1795953393.469925143] [p_controller]: waiting for the first map pose (is the LiDAR running?)
+[INFO] [1795953393.474190479] [p_controller]: map frame locked: x=0.248 y=-0.050 heading=24.8 deg
+[INFO] [1795953394.516668171] [p_controller]: new reference: heading 90.0 deg
+[INFO] [1795953401.937966306] [p_controller]: ARRIVED: heading 89.76 deg, error +0.24 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.057 m/s, coasting 1.08 s
+[WARN] [1795953402.188066426] [p_controller]: no recent map pose: continuing on wheel odometry (drift is not corrected)

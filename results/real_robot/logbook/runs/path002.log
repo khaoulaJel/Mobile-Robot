@@ -1,0 +1,10 @@
+[INFO] [1795954535.860902884] [motion_controller]: motion_controller: strategy=pure_pursuit, 4 points
+[INFO] [1795954536.390724288] [motion_controller]: state input: /diff_cont/odom as nav_msgs/msg/Odometry
+[INFO] [1795954536.408535326] [motion_controller]: state frame_id = "odom"
+[INFO] [1795954536.447202590] [motion_controller]: start pose x=0.022 y=0.114 yaw=93.8 deg
+[WARN] [1795954554.476266569] [motion_controller]: state is stale, stopping
+[INFO] [1795954566.847210207] [motion_controller]: point 4/4 position reached (err 1.1 cm), aligning
+[INFO] [1795954568.897367754] [motion_controller]: point 4/4 done (pos=(0.025,0.115) yaw=92.8 deg, yaw err 0.97 deg)
+[INFO] [1795954568.899728415] [motion_controller]: path complete
+[INFO] [1795954568.947540537] [motion_controller]: turning to the final heading 93.8 deg with the pulse servo
+[INFO] [1795954571.798982629] [motion_controller]: final heading done, error -0.02 deg

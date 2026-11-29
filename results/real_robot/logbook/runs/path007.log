@@ -1,0 +1,128 @@
+[INFO] [1795955119.552842771] [motion_controller]: motion_controller: strategy=stop_turn, 60 points
+[INFO] [1795955120.075367753] [motion_controller]: state input: /diff_cont/odom as nav_msgs/msg/Odometry
+[INFO] [1795955120.089894855] [motion_controller]: state frame_id = "odom"
+[INFO] [1795955120.138418632] [motion_controller]: start pose x=-0.411 y=0.608 yaw=-169.4 deg
+[INFO] [1795955122.088342022] [motion_controller]: point 1/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955123.838306530] [motion_controller]: point 1/60 done (pos=(-0.466,0.595) yaw=-159.6 deg, yaw err -0.86 deg)
+[INFO] [1795955124.688406341] [motion_controller]: point 2/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955124.738444806] [motion_controller]: point 2/60 done (pos=(-0.509,0.580) yaw=-154.6 deg, yaw err 0.09 deg)
+[INFO] [1795955125.488632023] [motion_controller]: point 3/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955126.288497947] [motion_controller]: point 3/60 done (pos=(-0.567,0.551) yaw=-149.0 deg, yaw err 0.48 deg)
+[INFO] [1795955127.088741552] [motion_controller]: point 4/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955127.888484814] [motion_controller]: point 4/60 done (pos=(-0.611,0.523) yaw=-141.7 deg, yaw err -0.74 deg)
+[INFO] [1795955128.738669003] [motion_controller]: point 5/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955129.538303654] [motion_controller]: point 5/60 done (pos=(-0.652,0.490) yaw=-136.4 deg, yaw err -0.10 deg)
+[INFO] [1795955130.389769549] [motion_controller]: point 6/60 position reached (err 0.5 cm), aligning
+[INFO] [1795955131.288884516] [motion_controller]: point 6/60 done (pos=(-0.691,0.452) yaw=-130.1 deg, yaw err -0.40 deg)
+[INFO] [1795955132.138206692] [motion_controller]: point 7/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955132.988937725] [motion_controller]: point 7/60 done (pos=(-0.725,0.410) yaw=-123.6 deg, yaw err -0.91 deg)
+[INFO] [1795955133.788714053] [motion_controller]: point 8/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955134.594491738] [motion_controller]: point 8/60 done (pos=(-0.752,0.368) yaw=-119.2 deg, yaw err 0.74 deg)
+[INFO] [1795955135.438136647] [motion_controller]: point 9/60 position reached (err 0.6 cm), aligning
+[INFO] [1795955138.088831924] [motion_controller]: point 9/60 done (pos=(-0.778,0.320) yaw=-113.0 deg, yaw err 0.57 deg)
+[INFO] [1795955138.888542972] [motion_controller]: point 10/60 position reached (err 1.0 cm), aligning
+[INFO] [1795955139.688581059] [motion_controller]: point 10/60 done (pos=(-0.794,0.273) yaw=-105.8 deg, yaw err -0.70 deg)
+[INFO] [1795955140.538362791] [motion_controller]: point 11/60 position reached (err 0.5 cm), aligning
+[INFO] [1795955141.389065413] [motion_controller]: point 11/60 done (pos=(-0.809,0.222) yaw=-101.3 deg, yaw err 0.83 deg)
+[INFO] [1795955142.238707369] [motion_controller]: point 12/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955143.038214582] [motion_controller]: point 12/60 done (pos=(-0.817,0.170) yaw=-95.4 deg, yaw err 0.91 deg)
+[INFO] [1795955143.838553966] [motion_controller]: point 13/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955144.588764635] [motion_controller]: point 13/60 done (pos=(-0.819,0.127) yaw=-89.3 deg, yaw err 0.78 deg)
+[INFO] [1795955145.538732646] [motion_controller]: point 14/60 position reached (err 1.0 cm), aligning
+[INFO] [1795955147.238172664] [motion_controller]: point 14/60 done (pos=(-0.819,0.071) yaw=-82.3 deg, yaw err -0.13 deg)
+[INFO] [1795955148.088334146] [motion_controller]: point 15/60 position reached (err 0.6 cm), aligning
+[INFO] [1795955148.089708903] [motion_controller]: point 15/60 done (pos=(-0.814,0.030) yaw=-76.2 deg, yaw err -0.23 deg)
+[INFO] [1795955148.838553492] [motion_controller]: point 16/60 position reached (err 1.0 cm), aligning
+[INFO] [1795955149.539291689] [motion_controller]: point 16/60 done (pos=(-0.797,-0.036) yaw=-71.4 deg, yaw err 0.94 deg)
+[WARN] [1795955152.581078995] [motion_controller]: state is stale, stopping
+[INFO] [1795955153.388624506] [motion_controller]: point 17/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955153.989311557] [motion_controller]: point 17/60 done (pos=(-0.778,-0.082) yaw=-64.7 deg, yaw err 0.24 deg)
+[INFO] [1795955154.788735509] [motion_controller]: point 18/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955156.488385469] [motion_controller]: point 18/60 done (pos=(-0.756,-0.128) yaw=-57.8 deg, yaw err -0.63 deg)
+[INFO] [1795955157.288569423] [motion_controller]: point 19/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955157.388831383] [motion_controller]: point 19/60 done (pos=(-0.734,-0.166) yaw=-53.0 deg, yaw err 0.50 deg)
+[INFO] [1795955158.238661001] [motion_controller]: point 20/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955159.039471559] [motion_controller]: point 20/60 done (pos=(-0.693,-0.216) yaw=-47.3 deg, yaw err 0.83 deg)
+[INFO] [1795955159.888707818] [motion_controller]: point 21/60 position reached (err 0.6 cm), aligning
+[INFO] [1795955160.738883483] [motion_controller]: point 21/60 done (pos=(-0.655,-0.255) yaw=-41.3 deg, yaw err 0.86 deg)
+[INFO] [1795955161.538470686] [motion_controller]: point 22/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955162.388454158] [motion_controller]: point 22/60 done (pos=(-0.613,-0.288) yaw=-34.6 deg, yaw err 0.08 deg)
+[INFO] [1795955163.238086319] [motion_controller]: point 23/60 position reached (err 0.6 cm), aligning
+[INFO] [1795955164.038374691] [motion_controller]: point 23/60 done (pos=(-0.570,-0.317) yaw=-27.6 deg, yaw err -0.86 deg)
+[INFO] [1795955164.838604859] [motion_controller]: point 24/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955165.640245034] [motion_controller]: point 24/60 done (pos=(-0.525,-0.339) yaw=-23.3 deg, yaw err 0.80 deg)
+[INFO] [1795955166.488293027] [motion_controller]: point 25/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955167.289731410] [motion_controller]: point 25/60 done (pos=(-0.475,-0.359) yaw=-17.4 deg, yaw err 0.90 deg)
+[INFO] [1795955168.088852703] [motion_controller]: point 26/60 position reached (err 1.0 cm), aligning
+[INFO] [1795955168.939075421] [motion_controller]: point 26/60 done (pos=(-0.428,-0.371) yaw=-10.6 deg, yaw err 0.15 deg)
+[INFO] [1795955169.788952010] [motion_controller]: point 27/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955171.488552076] [motion_controller]: point 27/60 done (pos=(-0.377,-0.381) yaw=-3.7 deg, yaw err -0.75 deg)
+[INFO] [1795955172.289694371] [motion_controller]: point 28/60 position reached (err 0.6 cm), aligning
+[INFO] [1795955172.293823208] [motion_controller]: point 28/60 done (pos=(-0.339,-0.384) yaw=1.2 deg, yaw err 0.29 deg)
+[INFO] [1795955173.088203642] [motion_controller]: point 29/60 position reached (err 0.6 cm), aligning
+[INFO] [1795955174.738184269] [motion_controller]: point 29/60 done (pos=(-0.272,-0.382) yaw=7.1 deg, yaw err 0.42 deg)
+[INFO] [1795955175.489190815] [motion_controller]: point 30/60 position reached (err 1.0 cm), aligning
+[INFO] [1795955176.339346203] [motion_controller]: point 30/60 done (pos=(-0.225,-0.375) yaw=14.0 deg, yaw err -0.44 deg)
+[INFO] [1795955177.238412450] [motion_controller]: point 31/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955177.338350034] [motion_controller]: point 31/60 done (pos=(-0.178,-0.364) yaw=18.8 deg, yaw err 0.75 deg)
+[INFO] [1795955178.188654191] [motion_controller]: point 32/60 position reached (err 0.5 cm), aligning
+[INFO] [1795955178.938314772] [motion_controller]: point 32/60 done (pos=(-0.117,-0.341) yaw=25.2 deg, yaw err 0.34 deg)
+[INFO] [1795955179.738477517] [motion_controller]: point 33/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955180.588944106] [motion_controller]: point 33/60 done (pos=(-0.073,-0.318) yaw=30.9 deg, yaw err 0.64 deg)
+[INFO] [1795955181.438855243] [motion_controller]: point 34/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955182.188903606] [motion_controller]: point 34/60 done (pos=(-0.026,-0.289) yaw=38.0 deg, yaw err -0.48 deg)
+[INFO] [1795955182.988556294] [motion_controller]: point 35/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955183.788992631] [motion_controller]: point 35/60 done (pos=(0.014,-0.256) yaw=42.7 deg, yaw err 0.86 deg)
+[INFO] [1795955184.638148547] [motion_controller]: point 36/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955186.338532714] [motion_controller]: point 36/60 done (pos=(0.048,-0.222) yaw=50.4 deg, yaw err -0.92 deg)
+[INFO] [1795955187.138321106] [motion_controller]: point 37/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955187.288924009] [motion_controller]: point 37/60 done (pos=(0.079,-0.186) yaw=56.2 deg, yaw err -0.66 deg)
+[INFO] [1795955188.088539378] [motion_controller]: point 38/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955188.689224974] [motion_controller]: point 38/60 done (pos=(0.109,-0.140) yaw=60.8 deg, yaw err 0.73 deg)
+[INFO] [1795955189.538608578] [motion_controller]: point 39/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955190.338333242] [motion_controller]: point 39/60 done (pos=(0.135,-0.091) yaw=66.7 deg, yaw err 0.82 deg)
+[INFO] [1795955191.188446525] [motion_controller]: point 40/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955191.988543839] [motion_controller]: point 40/60 done (pos=(0.156,-0.040) yaw=74.0 deg, yaw err -0.45 deg)
+[INFO] [1795955192.790889313] [motion_controller]: point 41/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955193.588608891] [motion_controller]: point 41/60 done (pos=(0.169,0.011) yaw=79.8 deg, yaw err -0.23 deg)
+[INFO] [1795955194.439119046] [motion_controller]: point 42/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955195.238161272] [motion_controller]: point 42/60 done (pos=(0.178,0.064) yaw=85.9 deg, yaw err -0.34 deg)
+[INFO] [1795955196.038950692] [motion_controller]: point 43/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955196.888690730] [motion_controller]: point 43/60 done (pos=(0.180,0.113) yaw=92.2 deg, yaw err -0.67 deg)
+[INFO] [1795955197.739237610] [motion_controller]: point 44/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955198.588484891] [motion_controller]: point 44/60 done (pos=(0.178,0.166) yaw=97.6 deg, yaw err -0.11 deg)
+[INFO] [1795955199.439225147] [motion_controller]: point 45/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955200.238314842] [motion_controller]: point 45/60 done (pos=(0.170,0.219) yaw=104.2 deg, yaw err -0.66 deg)
+[INFO] [1795955201.038329278] [motion_controller]: point 46/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955201.738202284] [motion_controller]: point 46/60 done (pos=(0.158,0.258) yaw=108.9 deg, yaw err 0.60 deg)
+[INFO] [1795955202.688476440] [motion_controller]: point 47/60 position reached (err 1.0 cm), aligning
+[INFO] [1795955203.388902717] [motion_controller]: point 47/60 done (pos=(0.139,0.315) yaw=114.8 deg, yaw err 0.76 deg)
+[INFO] [1795955204.239033227] [motion_controller]: point 48/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955205.039290209] [motion_controller]: point 48/60 done (pos=(0.114,0.366) yaw=122.5 deg, yaw err -0.95 deg)
+[INFO] [1795955205.838596683] [motion_controller]: point 49/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955206.639245743] [motion_controller]: point 49/60 done (pos=(0.086,0.409) yaw=128.0 deg, yaw err -0.45 deg)
+[INFO] [1795955207.488579891] [motion_controller]: point 50/60 position reached (err 0.6 cm), aligning
+[INFO] [1795955208.288659803] [motion_controller]: point 50/60 done (pos=(0.053,0.450) yaw=132.7 deg, yaw err 0.86 deg)
+[INFO] [1795955209.088178558] [motion_controller]: point 51/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955209.938107045] [motion_controller]: point 51/60 done (pos=(0.017,0.486) yaw=139.3 deg, yaw err 0.18 deg)
+[INFO] [1795955210.788355192] [motion_controller]: point 52/60 position reached (err 0.5 cm), aligning
+[INFO] [1795955211.588938038] [motion_controller]: point 52/60 done (pos=(-0.026,0.521) yaw=146.4 deg, yaw err -0.89 deg)
+[INFO] [1795955212.439972315] [motion_controller]: point 53/60 position reached (err 0.6 cm), aligning
+[INFO] [1795955213.238562705] [motion_controller]: point 53/60 done (pos=(-0.070,0.550) yaw=150.9 deg, yaw err 0.63 deg)
+[INFO] [1795955214.038646225] [motion_controller]: point 54/60 position reached (err 0.9 cm), aligning
+[INFO] [1795955214.790299320] [motion_controller]: point 54/60 done (pos=(-0.115,0.573) yaw=156.9 deg, yaw err 0.64 deg)
+[INFO] [1795955215.639036249] [motion_controller]: point 55/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955216.389053809] [motion_controller]: point 55/60 done (pos=(-0.163,0.592) yaw=162.7 deg, yaw err 0.82 deg)
+[INFO] [1795955217.239490867] [motion_controller]: point 56/60 position reached (err 0.6 cm), aligning
+[INFO] [1795955218.039043369] [motion_controller]: point 56/60 done (pos=(-0.215,0.606) yaw=169.7 deg, yaw err -0.18 deg)
+[INFO] [1795955218.838646500] [motion_controller]: point 57/60 position reached (err 1.0 cm), aligning
+[INFO] [1795955219.688756805] [motion_controller]: point 57/60 done (pos=(-0.266,0.614) yaw=176.0 deg, yaw err -0.44 deg)
+[INFO] [1795955220.539415980] [motion_controller]: point 58/60 position reached (err 0.6 cm), aligning
+[INFO] [1795955222.138998398] [motion_controller]: point 58/60 done (pos=(-0.307,0.616) yaw=-177.7 deg, yaw err -0.73 deg)
+[INFO] [1795955223.039219312] [motion_controller]: point 59/60 position reached (err 0.7 cm), aligning
+[INFO] [1795955223.188759382] [motion_controller]: point 59/60 done (pos=(-0.362,0.615) yaw=-172.5 deg, yaw err 0.06 deg)
+[INFO] [1795955223.988229279] [motion_controller]: point 60/60 position reached (err 0.8 cm), aligning
+[INFO] [1795955224.438758956] [motion_controller]: point 60/60 done (pos=(-0.415,0.607) yaw=-170.1 deg, yaw err 0.67 deg)
+[INFO] [1795955224.441273569] [motion_controller]: path complete
+[INFO] [1795955224.488220278] [motion_controller]: turning to the final heading -169.5 deg with the pulse servo
+[INFO] [1795955227.038892355] [motion_controller]: final heading done, error -0.25 deg

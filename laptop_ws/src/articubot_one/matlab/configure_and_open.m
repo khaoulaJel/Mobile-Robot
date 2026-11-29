@@ -7,7 +7,7 @@ assert(~isempty(b),'ROS 2 Subscribe block is unavailable.');
 m='CC_robot_monitor';if bdIsLoaded(m),close_system(m,0);end
 new_system(m);set_param(m,'SolverType','Fixed-step','Solver','FixedStepDiscrete','FixedStep','0.02','StopTime','inf');
 add_block(b{1},[m '/Odometry'],'Position',[30 40 180 100]);
-configureSub([m '/Odometry'],'/odometry/filtered','nav_msgs/Odometry');
+configureSub([m '/Odometry'],'/diff_cont/odom','nav_msgs/Odometry');
 add_block(b{1},[m '/Map pose'],'Position',[30 210 180 270]);
 configureSub([m '/Map pose'],'/robot_pose','geometry_msgs/PoseStamped');
 for item={'Odometry','Map pose'}

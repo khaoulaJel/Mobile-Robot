@@ -28,21 +28,27 @@ slam_toolbox:
     loop_search_space_resolution: 0.05
     loop_search_space_smear_deviation: 0.03
     map_frame: map
-    map_update_interval: 2.0
+    # Rebuild the occupancy grid at 2 Hz; scan matching runs independently.
+    # Increase to 1.0 on a CPU-limited machine or for very large maps.
+    map_update_interval: 0.5
     max_laser_range: 12.0
     min_laser_range: 0.02
     min_pass_through: 2
     minimum_angle_penalty: 0.9
     minimum_distance_penalty: 0.5
-    minimum_time_interval: 0.5
-    minimum_travel_distance: 0.5
-    minimum_travel_heading: 0.5
+    # Admit at most 10 scans/s, after 10 cm OR ~5.7 degrees of motion.
+    # cc_slam fixes Humble's upstream translation-only prefilter on turns.
+    minimum_time_interval: 0.1
+    minimum_travel_distance: 0.1
+    minimum_travel_heading: 0.1
     mode: mapping
     occupancy_threshold: 0.1
     odom_frame: odom
     resolution: 0.05
     scan_buffer_maximum_scan_distance: 10.0
     scan_buffer_size: 10
+    # Keep only the newest scan waiting for TF in asynchronous mapping.
+    scan_queue_size: 1
     scan_topic: /scan
     solver_plugin: solver_plugins::CeresSolver
     stack_size_to_use: 40000000

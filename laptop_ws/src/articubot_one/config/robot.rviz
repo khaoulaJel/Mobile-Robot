@@ -33,10 +33,10 @@ Visualization Manager:
         Value: /scan
         Reliability Policy: Best Effort
     - Class: rviz_default_plugins/Odometry
-      Name: Filtered odometry
+      Name: Wheel odometry
       Enabled: true
       Topic:
-        Value: /odometry/filtered
+        Value: /diff_cont/odom
   Views:
     Current:
       Class: rviz_default_plugins/TopDownOrtho

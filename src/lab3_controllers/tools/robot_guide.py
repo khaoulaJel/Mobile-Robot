@@ -67,9 +67,18 @@ def my_ips():
     return subprocess.run(['hostname', '-I'], capture_output=True, text=True).stdout.split()
 
 
+def pi_user():
+    """The login name on the robot: ubuntu on our own robot, else what ~/robot_user holds."""
+    try:
+        with open(os.path.join(HOME, 'robot_user')) as f:
+            return f.read().strip() or 'ubuntu'
+    except OSError:
+        return 'ubuntu'
+
+
 def on_pi(pi, command, timeout=40):
     return subprocess.run(['ssh', '-n', '-i', os.path.join(HOME, '.ssh', 'robot_key'), '-o', 'BatchMode=yes', '-o',
-                           'ConnectTimeout=8', f'ubuntu@{pi}', command], capture_output=True, text=True, timeout=timeout)
+                           'ConnectTimeout=8', f'{pi_user()}@{pi}', command], capture_output=True, text=True, timeout=timeout)
 
 
 # ------------------------------------------------------------------ clocks
@@ -93,7 +102,7 @@ def clock_offset(pi=None):
             out = subprocess.run([sys.executable, '-c', NTP_CODE], capture_output=True, text=True, timeout=20).stdout
         else:
             out = subprocess.run(['ssh', '-i', os.path.join(HOME, '.ssh', 'robot_key'), '-o', 'BatchMode=yes', '-o',
-                                  'ConnectTimeout=8', f'ubuntu@{pi}', 'python3 -'], input=NTP_CODE, capture_output=True, text=True,
+                                  'ConnectTimeout=8', f'{pi_user()}@{pi}', 'python3 -'], input=NTP_CODE, capture_output=True, text=True,
                                  timeout=30).stdout
         return float(out.split()[0])
     except Exception:                          # noqa: BLE001
@@ -117,9 +126,12 @@ def setup_script():
 def step_network():
     pi, laptop = addresses()
     say(f'    configured now: Pi {pi}, laptop {laptop}. This laptop has: {", ".join(my_ips())}')
-    say('    Network: a private hotspot (keep its settings screen open on the phone); laptop on it, VPN OFF.')
-    say('    The Pi address: on the Pi "hostname -I", or ask Claude to find it on the hotspot.')
-    new = ask(f'    Pi address [Enter = keep {pi}]: ') or pi
+    say('    The laptop and the robot must be on the SAME Wi-Fi; VPN OFF.')
+    typed = ask(f'    robot as user@address, or only the address [Enter = keep {pi_user()}@{pi}]: ') or f'{pi_user()}@{pi}'
+    user, _, new = typed.rpartition('@')
+    user = user or pi_user()
+    with open(os.path.join(HOME, 'robot_user'), 'w') as f:
+        f.write(user + '\n')
     mine = next((ip for ip in my_ips() if ip.rsplit('.', 1)[0] == (new or '').rsplit('.', 1)[0]), None)
     if mine is None:
         say(f'    PROBLEM: this laptop has no address in the same network as {new}. Join the hotspot, then repeat this step.')
@@ -127,13 +139,17 @@ def step_network():
     test = on_pi(new, 'hostname')
     if test.returncode != 0:
         say('    PROBLEM: cannot log in to the Pi with the key. ' + test.stderr.strip()[-200:])
-        say(f'    If the Pi is new to this key:  ssh-copy-id -i ~/.ssh/robot_key.pub ubuntu@{new}')
+        say(f'    If the robot is new to this key (type its password when asked):  '
+            f'ssh-copy-id -i ~/.ssh/robot_key.pub {user}@{new}')
         return False
     say(f'    logged in to "{test.stdout.strip()}"')
     if new != pi or mine != laptop:
-        say('    addresses changed: stopping old programs and writing the new settings on both computers')
+        say('    addresses changed: stopping old programs and writing the new settings')
         robot('stop')
         sh(['bash', setup_script(), new, '12'])
+        if on_pi(new, 'test -d ~/Mobile-Robot').returncode != 0:      # the professor's robot: nothing is written on it
+            say('    this robot has its own driver: only the laptop was set up; "start" gives the driver its network settings')
+            return True
         r = on_pi(new, f'cd ~/Mobile-Robot && bash src/lab3_controllers/tools/pi_setup.sh {mine} 12', timeout=90)
         say(r.stdout.strip())
         if r.returncode != 0:
@@ -155,6 +171,7 @@ def step_clocks():
         say('    clocks are fine')
         return True
     if ask('    set the laptop (WSL) clock now? It asks for your WSL password. [Y/n] ').lower() != 'n':
+        sh(['sudo', '-v'])                 # the password FIRST: a time computed before typing it would be stale
         wanted = clock_offset()
         if wanted is not None:
             sh(['sudo', 'date', '-s', f'@{time.time() + wanted:.3f}'])

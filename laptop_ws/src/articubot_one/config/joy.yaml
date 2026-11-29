@@ -4,9 +4,9 @@ joy_node:
 teleop_twist_joy_node:
   ros__parameters:
     axis_angular:
-      yaw: 0
+      yaw: 2
     axis_linear:
-      x: 1
+      x: 3
     enable_button: 6
     enable_turbo_button: 7
     scale_angular:

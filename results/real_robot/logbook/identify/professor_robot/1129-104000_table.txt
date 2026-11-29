@@ -1,0 +1,14 @@
+stopped by the operator, 37 pulses
+
+TURN: moved (deg), mean of both directions   [ideal = strength x length]
+length \ strength              0.3            0.45             0.6
+          0.20 s       0.00 /   3.4    0.00 /   5.2    0.38 /   6.9
+          0.30 s       0.37 /   5.2    0.47 /   7.7    1.01 /  10.3
+          0.40 s       0.86 /   6.9    0.86 /  10.3    3.02 /  13.8
+          0.50 s       1.00 /   8.6    2.39 /  12.9    5.57 /  17.2
+          0.70 s       2.93 /  12.0    6.14 /  18.0   14.25 /  24.1
+
+DRIVE: moved (cm), mean of both directions   [ideal = strength x length]
+length \ strength             0.06             0.1            0.15
+          0.20 s       0.15 /   1.2    0.58 /   2.0    1.27 /   3.0
+          0.30 s       0.49 /   1.8               -               -

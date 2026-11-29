@@ -1,0 +1,66 @@
+{
+  "stop_turn": {
+    "ds": 0.051,
+    "min_linear_speed": 0.0606,
+    "min_angular_speed": 0.4218,
+    "pos_tolerance": 0.01,
+    "yaw_tolerance": 0.0167,
+    "max_linear_speed": 0.15,
+    "max_angular_speed": 0.7429,
+    "kv": 0.6398,
+    "kw": 3.3145,
+    "k_yaw": 3.8206,
+    "turn_in_place_deg": 17.3698,
+    "lead_v": 0.0869,
+    "lead_w": 0.0889
+  },
+  "polar": {
+    "ds": 0.0417,
+    "min_linear_speed": 0.048,
+    "min_angular_speed": 0.2,
+    "pos_tolerance": 0.0159,
+    "yaw_tolerance": 0.0372,
+    "max_linear_speed": 0.0748,
+    "max_angular_speed": 0.8287,
+    "k_rho": 1.3143,
+    "k_alpha": 5.5057,
+    "k_beta": -0.1641,
+    "blend_radius": 0.0825,
+    "lead_v": 0.0113,
+    "lead_w": 0.0223
+  },
+  "pure_pursuit": {
+    "ds": 0.046,
+    "min_linear_speed": 0.0187,
+    "min_angular_speed": 0.4035,
+    "pos_tolerance": 0.0106,
+    "yaw_tolerance": 0.0402,
+    "max_linear_speed": 0.1172,
+    "max_angular_speed": 0.8501,
+    "lookahead": 0.0471,
+    "k_yaw": 3.3908,
+    "lead_v": 0.0533,
+    "lead_w": 0.1135
+  },
+  "p_servo": {
+    "ds": 0.1354,
+    "steer_gain": 2.2503,
+    "face_tolerance": 0.0534,
+    "position_tolerance": 0.0179,
+    "linear": {
+      "dead_fix": 0.062,
+      "dead_imp": 0.0082,
+      "dead_same": 0.1017,
+      "u_min": 0.0678,
+      "u_min_cap": 0.1,
+      "tol": 0.004,
+      "pulse_share": 0.6802,
+      "pulse_below": 0.0458,
+      "lead": 0.1607,
+      "settle_min": 0.6744,
+      "kp": 0.973,
+      "u_max": 0.16
+    }
+  },
+  "symbolic": {}
+}

@@ -1,0 +1,16 @@
+[INFO] [1795954484.350977395] [motion_controller]: motion_controller: strategy=stop_turn, 4 points
+[INFO] [1795954484.893630165] [motion_controller]: state input: /diff_cont/odom as nav_msgs/msg/Odometry
+[INFO] [1795954484.896213050] [motion_controller]: state frame_id = "odom"
+[INFO] [1795954484.937993342] [motion_controller]: start pose x=0.011 y=0.111 yaw=93.7 deg
+[INFO] [1795954490.287172112] [motion_controller]: point 1/4 position reached (err 0.7 cm), aligning
+[INFO] [1795954494.437324549] [motion_controller]: point 1/4 done (pos=(-0.021,0.624) yaw=-175.8 deg, yaw err -0.51 deg)
+[INFO] [1795954498.837618646] [motion_controller]: point 2/4 position reached (err 0.6 cm), aligning
+[INFO] [1795954501.937454449] [motion_controller]: point 2/4 done (pos=(-0.532,0.581) yaw=-85.4 deg, yaw err -0.88 deg)
+[INFO] [1795954506.337568080] [motion_controller]: point 3/4 position reached (err 0.9 cm), aligning
+[INFO] [1795954508.487379190] [motion_controller]: point 3/4 done (pos=(-0.488,0.071) yaw=4.2 deg, yaw err -0.51 deg)
+[INFO] [1795954512.887681238] [motion_controller]: point 4/4 position reached (err 0.6 cm), aligning
+[INFO] [1795954515.090772987] [motion_controller]: point 4/4 done (pos=(0.022,0.112) yaw=94.3 deg, yaw err -0.62 deg)
+[INFO] [1795954515.092182740] [motion_controller]: path complete
+[INFO] [1795954515.137229499] [motion_controller]: turning to the final heading 93.7 deg with the pulse servo
+[WARN] [1795954519.300077898] [motion_controller]: state is stale, stopping
+[INFO] [1795954521.738093873] [motion_controller]: final heading done, error -0.09 deg

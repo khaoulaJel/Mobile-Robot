@@ -1,0 +1,8 @@
+[INFO] [1795955909.120996172] [p_controller]: p_controller: odom /diff_cont/odom, map (none: odometry frame), command /cmd_vel_tracker
+[INFO] [1795955909.129810385] [p_controller]: wheel odometry received
+[INFO] [1795955909.350247787] [p_controller]: new reference: pose x=-1.009 y=0.503 heading=-49.1 deg
+[INFO] [1795955922.802237471] [p_controller]: ARRIVED: position error 0.8 cm, heading error -0.13 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.13 s
+[INFO] [1795955922.844096421] [p_controller]: new reference: pose x=-0.616 y=0.049 heading=70.9 deg
+[INFO] [1795955935.252935156] [p_controller]: ARRIVED: position error 0.9 cm, heading error -0.21 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.11 s
+[INFO] [1795955935.290052132] [p_controller]: new reference: pose x=-0.420 y=0.616 heading=-169.1 deg
+[INFO] [1795955943.852196661] [p_controller]: ARRIVED: position error 0.2 cm, heading error +0.22 deg | learned: turn minimum 0.300 rad/s, coasting 0.10 s, gain 1.00; drive minimum 0.068 m/s, coasting 0.11 s

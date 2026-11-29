@@ -228,9 +228,15 @@ def run_path(a, folder, controller, shape):
         controller_proc = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
                                            preexec_fn=rt.die_with_parent)
 
+        seen_log = ['']
+
         def text():
-            with open(base + '.log', errors='replace') as f:
-                return f.read()
+            try:                                   # the Windows drive can refuse a read while the file is being written
+                with open(base + '.log', errors='replace') as f:
+                    seen_log[0] = f.read()
+            except OSError:
+                pass                               # keep what was read last; the next cycle reads it again
+            return seen_log[0]
 
         reference = None
         if controller == 'p_servo':

@@ -1,0 +1,195 @@
+{
+ "model": {
+  "turn": {
+   "dead_fix": 0.0625,
+   "dead_len": 0.01,
+   "gain": 1.07
+  },
+  "drive": {
+   "dead_fix": 0.095,
+   "dead_len": 0.00688,
+   "gain": 1.15
+  },
+  "dead_same": 0.11,
+  "deadband": 0.005,
+  "tau": 0.04,
+  "measured": {
+   "turn": true,
+   "drive": true
+  }
+ },
+ "train_shapes": [
+  "square",
+  "circle_r40",
+  "triangle",
+  "eight"
+ ],
+ "test_shapes": [
+  "circle_r50",
+  "hexagon",
+  "rectangle",
+  "square_cw",
+  "stadium"
+ ],
+ "results": {
+  "stop_turn": {
+   "settings": {
+    "ds": 0.051,
+    "min_linear_speed": 0.0606,
+    "min_angular_speed": 0.4218,
+    "pos_tolerance": 0.01,
+    "yaw_tolerance": 0.0167,
+    "max_linear_speed": 0.15,
+    "max_angular_speed": 0.7429,
+    "kv": 0.6398,
+    "kw": 3.3145,
+    "k_yaw": 3.8206,
+    "turn_in_place_deg": 17.3698,
+    "lead_v": 0.0869,
+    "lead_w": 0.0889
+   },
+   "held_out_before": {
+    "runs": 30,
+    "finished": 30,
+    "rms_cm": 0.2325240685250396,
+    "max_cm": 0.6393927307211664,
+    "worst_cm": 1.0758790277322212,
+    "end_cm": 0.37911206567239447,
+    "end_deg": 0.17516082286060466,
+    "time_s": 61.16833333333201,
+    "cost": 1.4376867885386493
+   },
+   "held_out_after": {
+    "runs": 30,
+    "finished": 30,
+    "rms_cm": 0.16905962094964247,
+    "max_cm": 0.397892559761522,
+    "worst_cm": 0.5671918228632834,
+    "end_cm": 0.27366512426481704,
+    "end_deg": 0.15562275735085762,
+    "time_s": 52.306666666665805,
+    "cost": 1.1179739256029697
+   }
+  },
+  "polar": {
+   "settings": {
+    "ds": 0.0417,
+    "min_linear_speed": 0.048,
+    "min_angular_speed": 0.2,
+    "pos_tolerance": 0.0159,
+    "yaw_tolerance": 0.0372,
+    "max_linear_speed": 0.0748,
+    "max_angular_speed": 0.8287,
+    "k_rho": 1.3143,
+    "k_alpha": 5.5057,
+    "k_beta": -0.1641,
+    "blend_radius": 0.0825,
+    "lead_v": 0.0113,
+    "lead_w": 0.0223
+   },
+   "held_out_before": {
+    "runs": 30,
+    "finished": 30,
+    "rms_cm": 2.2862600030546445,
+    "max_cm": 4.66334020433955,
+    "worst_cm": 11.79782775632104,
+    "end_cm": 0.5102259906814263,
+    "end_deg": 0.16565054617348224,
+    "time_s": 37.049999999999976,
+    "cost": 4.644403781216142
+   },
+   "held_out_after": {
+    "runs": 30,
+    "finished": 30,
+    "rms_cm": 0.8282757598817552,
+    "max_cm": 1.758308486401355,
+    "worst_cm": 2.2148703681227184,
+    "end_cm": 0.4231055737265541,
+    "end_deg": 0.15432640871326006,
+    "time_s": 40.25666666666648,
+    "cost": 2.1726205889937655
+   }
+  },
+  "pure_pursuit": {
+   "settings": {
+    "ds": 0.046,
+    "min_linear_speed": 0.0187,
+    "min_angular_speed": 0.4035,
+    "pos_tolerance": 0.0106,
+    "yaw_tolerance": 0.0402,
+    "max_linear_speed": 0.1172,
+    "max_angular_speed": 0.8501,
+    "lookahead": 0.0471,
+    "k_yaw": 3.3908,
+    "lead_v": 0.0533,
+    "lead_w": 0.1135
+   },
+   "held_out_before": {
+    "runs": 30,
+    "finished": 30,
+    "rms_cm": 0.3806799160913357,
+    "max_cm": 1.3639747083451055,
+    "worst_cm": 2.9238838185471434,
+    "end_cm": 0.2524572233402869,
+    "end_deg": 0.1965427018294902,
+    "time_s": 40.05499999999982,
+    "cost": 1.5386133960396071
+   },
+   "held_out_after": {
+    "runs": 30,
+    "finished": 30,
+    "rms_cm": 0.26830322707119497,
+    "max_cm": 0.9169458440299464,
+    "worst_cm": 1.5538675789807106,
+    "end_cm": 1.1144630036103962,
+    "end_deg": 0.158838459262469,
+    "time_s": 31.450000000000106,
+    "cost": 1.4439096577602633
+   }
+  },
+  "p_servo": {
+   "settings": {
+    "ds": 0.1354,
+    "steer_gain": 2.2503,
+    "face_tolerance": 0.0534,
+    "position_tolerance": 0.0179,
+    "linear": {
+     "dead_fix": 0.062,
+     "dead_imp": 0.0082,
+     "dead_same": 0.1017,
+     "u_min": 0.0678,
+     "u_min_cap": 0.1,
+     "tol": 0.004,
+     "pulse_share": 0.6802,
+     "pulse_below": 0.0458,
+     "lead": 0.1607,
+     "settle_min": 0.6744,
+     "kp": 0.973,
+     "u_max": 0.16
+    }
+   },
+   "held_out_before": {
+    "runs": 30,
+    "finished": 30,
+    "rms_cm": 0.22940173839528477,
+    "max_cm": 0.8743671209206882,
+    "worst_cm": 1.458723966198762,
+    "end_cm": 0.6822133890123525,
+    "end_deg": 0.15471346003748826,
+    "time_s": 99.12500000000175,
+    "cost": 2.06682097803489
+   },
+   "held_out_after": {
+    "runs": 30,
+    "finished": 30,
+    "rms_cm": 0.2026033218214849,
+    "max_cm": 0.9054921337209926,
+    "worst_cm": 1.848091274413462,
+    "end_cm": 0.7042792366258943,
+    "end_deg": 0.19793454282356507,
+    "time_s": 77.90666666666536,
+    "cost": 1.80827919196886
+   }
+  }
+ }
+}
