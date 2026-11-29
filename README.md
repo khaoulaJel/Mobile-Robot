@@ -8,6 +8,9 @@ Controllers for a two-wheeled differential-drive robot, written for ROS 2 Humble
 
 plus the tools to tune, test and commission them in simulation (a Python model and Gazebo) and on the real robot.
 
+> **Next robot session (P / PI / PID comparison, camera ground truth, path tuning): [`docs/next_session.md`](docs/next_session.md), one command `bash ~/robot.sh campaign`.**
+> All measured data in one page: `results/real_robot/data_summary.md`.
+>
 > **Team setup (run it like we do): [`docs/team_setup.md`](docs/team_setup.md).** Test day guide: `docs/test_day.md`.
 >
 > **Real robot, 2026-11-29 (all numbers by wheel odometry).** pi/2: 5 of 5 under 1 deg (mean 0.13, worst 0.26). Straight drives

@@ -9,6 +9,11 @@
 #   bash robot.sh identify turn   measure how far short pulses really move the robot
 #   bash robot.sh turn 20         one test (also: drive 0.2 | heading 90, with --controller basic, --set heading.kp=1.5, --note x)
 #   bash robot.sh path square --controller stop_turn      one path (path shapes = list; path series --shapes a,b)
+#   bash robot.sh campaign        GUIDED: heading comparison, camera calibration, path tuning, decision
+#   bash robot.sh decide          apply the fixed decision rules to the logged runs
+#   bash robot.sh lookahead --shapes square --values 0.06,0.1,0.14
+#   bash robot.sh camera sheets|video|compare|calibrate ...
+#   bash robot.sh pid             P, PI, PID and PD+pulses on the same pi/2 turns, shuffled (about 18 minutes)
 #   bash robot.sh lidar           is /scan and the map position ready?  (moves nothing)
 #   bash robot.sh reset           odometry back to zero (restarts the driver and the laptop programs, then checks)
 #   bash robot.sh results         rebuild and open the report
@@ -127,6 +132,11 @@ case "$CMD" in
     all)     fresh && status && { tool suite "$@"; open_report; } ;;
     quick)   fresh && status && { tool suite --quick "$@"; open_report; } ;;
     pi2)     fresh && status && { tool pi2 "$@"; open_report; } ;;
+    pid)     fresh && status && { tool pid "$@"; /usr/bin/python3 "$HERE/decide.py"; open_report; } ;;   # P, PI, PID, PD+pulses
+    decide)  /usr/bin/python3 "$HERE/decide.py" ;;                          # the fixed rules applied to the logbook
+    lookahead) start && /usr/bin/python3 "$HERE/robot_path.py" lookahead "$@" ;;
+    camera)  /usr/bin/python3 "$HERE/camera_truth.py" "$@" ;;                # independent measurement from a phone film
+    campaign) /usr/bin/python3 "$HERE/robot_guide.py" campaign ;;           # the guided P-controller campaign
     reset)   reset_odometry ;;
     clock)   /usr/bin/python3 "$HERE/robot_clock.py" ;;                      # laptop against robot, directly
     scantime)                                       # scan and odometry stamps judged on the robot's own clock (read only)
@@ -161,5 +171,5 @@ EOF
         sleep 5
         pgrep -f "[t]wist_mux/twist_mux" > /dev/null && echo "laptop programs: still running" || echo "laptop programs: stopped"
         on_pi 'pgrep -f "[r]os2_control_node" > /dev/null && echo "Pi driver: still running" || echo "Pi driver: stopped"' ;;
-    *) sed -n 2,23p "$HERE/robot.sh"; exit 2 ;;
+    *) sed -n 2,28p "$HERE/robot.sh"; exit 2 ;;
 esac

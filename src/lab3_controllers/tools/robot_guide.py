@@ -319,23 +319,117 @@ STEPS = [
 ]
 
 
+# ------------------------------------------------------------------ the P-controller campaign
+def films():
+    folder = os.path.join(book(), 'films')
+    os.makedirs(folder, exist_ok=True)
+    return folder
+
+
+def step_pid():
+    say('    A. P, PI, PID and PD+pulses make the SAME turns to 90 deg from six angles, in shuffled order (48 runs, ~18 min).')
+    say('    Same floor all along, 50 cm free around, no cable that can wrap, charged motor battery (write down which one).')
+    return robot('pid') == 0
+
+
+def step_decide():
+    say('    The rules were fixed before the runs (tools/decide.py). A "PROVISIONAL" result means: run the tied ones again.')
+    return robot('decide') == 0
+
+
+def step_pid_again():
+    say('    B. The same comparison again, on ANOTHER battery charge level. The pooled table decides.')
+    return robot('pid') == 0
+
+
+def step_markers():
+    say('    C1. No robot movement. Make and print the marker pages (100 %); check the bank-card bar on every page.')
+    robot('camera', 'sheets', films())
+    say('    Robot marker flat on top of the robot; 4 floor markers on identical supports at the SAME HEIGHT; phone fixed above.')
+    say(f'    Film 10 s with everything still, copy the film into {films()}')
+    name = ask('    file name of that test film (Enter = later) ')
+    if not name:
+        return False
+    return robot('camera', 'video', os.path.join(films(), name)) == 0
+
+
+def step_squares():
+    say('    C2. Squares in BOTH directions while filming: 3 times "square" and 3 times "square_cw" (6 runs). For each: start')
+    say('    filming, wait 3 s still, run, wait until it stops, stop filming, copy the film into the films folder.')
+    pairs = os.path.join(films(), 'pairs.txt')
+    for k, shape in enumerate(['square', 'square_cw'] * 3, 1):
+        if ask(f'    run {k}/6 ({shape}): Enter when filming and ready, s = skip ').lower() == 's':
+            continue
+        if robot('path', shape, '--controller', 'p_servo', '--state', 'odom', '--note', 'calibration') != 0:
+            return False
+        name = ask('    file name of this film (as copied into the films folder): ')
+        rows = _path_rows()
+        if name and rows:
+            with open(pairs, 'a') as f:
+                f.write(f'{name} ../runs/path{int(rows[-1]["run"]):03d}_trace.csv\n')
+    return os.path.exists(pairs)
+
+
+def _path_rows():
+    import robot_path
+    return robot_path.read_rows(book())
+
+
+def step_calibrate():
+    say('    C3. No movement. Solves the wheel corrections from the films and checks them on runs held out of the fit.')
+    say('    Apply the printed lines to the robot only if it says APPLY; then repeat C2 to confirm.')
+    return robot('camera', 'calibrate', os.path.join(films(), 'pairs.txt')) == 0
+
+
+def step_lookahead():
+    say('    D1. Pure pursuit on the square with three look-ahead distances, twice each, shuffled (6 runs).')
+    return robot('lookahead', '--shapes', 'square', '--values', '0.06,0.1,0.14', '--repeat', '2', '--state', 'odom') == 0
+
+
+def step_final_paths():
+    say('    D2. The two best path controllers on every main shape, one more round (do this step 3 times in all for a winner).')
+    say('    Needs up to 1.5 x 1.5 m. Same start mark every time.')
+    return robot('path', 'series', '--shapes', 'square,triangle,rectangle,circle_r50,eight', '--controllers',
+                 'p_servo,pure_pursuit', '--state', 'odom') == 0
+
+
+CAMPAIGN = [
+    ('Connect: addresses and network settings', step_network),
+    ('Hardware checklist, Pi power, restart the driver', step_hardware),
+    ('Status: exactly one robot  (no movement)', step_status),
+    ('A. Heading: P / PI / PID / PD+pulses on the same pi/2 turns', step_pid),
+    ('Decision on the heading controller  (no movement)', step_decide),
+    ('B. The same comparison on another battery charge', step_pid_again),
+    ('C1. Camera: print the markers and check one still film  (no movement)', step_markers),
+    ('C2. Calibration squares, both directions, filmed', step_squares),
+    ('C3. Wheel calibration from the films  (no movement)', step_calibrate),
+    ('D1. Pure pursuit look-ahead comparison', step_lookahead),
+    ('D2. Final path round: p_servo against pure_pursuit', step_final_paths),
+    ('Decision, report with plots, backup  (no movement)', lambda: step_decide() and step_results()),
+    ('Stop everything', step_stop),
+]
+
+
 def main():
+    campaign = sys.argv[1:2] == ['campaign']
+    steps = CAMPAIGN if campaign else STEPS
+    command = 'campaign' if campaign else 'guide'
     os.makedirs(book(), exist_ok=True)
-    state_file = os.path.join(book(), 'guide_state.json')
+    state_file = os.path.join(book(), 'campaign_state.json' if campaign else 'guide_state.json')
     try:
         with open(state_file) as f:
             state = json.load(f)
     except (OSError, ValueError):
         state = {}
-    i = next((k for k in range(len(STEPS)) if state.get(str(k)) != 'done'), 0)
+    i = next((k for k in range(len(steps)) if state.get(str(k)) != 'done'), 0)
     if state and ask(f'Continue at step {i + 1}? [Y = yes, r = start again] ').lower() == 'r':
         state, i = {}, 0
-    while 0 <= i < len(STEPS):
+    while 0 <= i < len(steps):
         say('\n' + '=' * 78)
-        for k, (title, _) in enumerate(STEPS):
+        for k, (title, _) in enumerate(steps):
             mark = {'done': 'x', 'problem': '!', 'skipped': '-'}.get(state.get(str(k)), ' ')
             say(f'  {">" if k == i else " "} [{mark}] {k + 1:2d}. {title}')
-        title, action = STEPS[i]
+        title, action = steps[i]
         say(f'\nSTEP {i + 1}: {title}')
         answer = ask('Enter = do it, s = skip, b = back, number = jump, q = quit: ').lower()
         if answer == 'q':
@@ -346,7 +440,7 @@ def main():
         elif answer == 'b':
             i = max(0, i - 1)
             continue
-        elif answer.isdigit() and 1 <= int(answer) <= len(STEPS):
+        elif answer.isdigit() and 1 <= int(answer) <= len(steps):
             i = int(answer) - 1
             continue
         else:
@@ -372,7 +466,7 @@ def main():
             json.dump(state, f)
     with open(state_file, 'w') as f:
         json.dump(state, f)
-    say(f'\nProgress saved. Continue any time with:  bash ~/robot.sh guide     Logbook: {book()}')
+    say(f'\nProgress saved. Continue any time with:  bash ~/robot.sh {command}     Logbook: {book()}')
     return 0
 
 

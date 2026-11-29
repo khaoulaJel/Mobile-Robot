@@ -7,6 +7,8 @@
     python3 robot_test.py suite            a whole series of turns and drives, both controllers (add --quick for a short one)
     python3 robot_test.py pi2              turn to the heading 90 deg (pi/2) six times, from different angles and both sides
                                            (--compare adds the plain P controller; --repeat 2 does it twice)
+    python3 robot_test.py pid              P, PI, PID and PD+pulses on the SAME pi/2 turns, order shuffled at each start
+                                           (coefficients from tools/pid_study.py; --starts N for fewer starts)
     python3 robot_test.py report           rebuild report.html (tables and one plot per run) from the logbook
     python3 robot_test.py show             print the logbook
     python3 robot_test.py hand 3 19.5      add a hand measurement to run 3 (deg turned, or cm travelled; same sign as asked)
@@ -154,6 +156,41 @@ def pi2_plan(compare=False):
     return plan
 
 
+STUDY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'config', 'pid_candidates.json')
+CANDIDATES = {'P': 'P', 'PI': 'PI + minimum command', 'PID': 'PID + minimum command', 'PDpulse': None}   # None = proven v1
+
+
+def candidate_settings(name, path=STUDY_FILE):
+    """-> the p_controller parameters {name: float or bool} of one candidate of the comparison."""
+    if name not in CANDIDATES:
+        raise ValueError(f'unknown candidate "{name}": {", ".join(CANDIDATES)}')
+    if CANDIDATES[name] is None:
+        return read_profile(DEFAULT_PROFILE.replace('.yaml', '_v1.yaml'))
+    import json
+    with open(path, encoding='utf-8') as f:
+        found = json.load(f)[CANDIDATES[name]]
+    # continuous control: no pulses, no learning, no start-up compensation; only the P/I/D numbers and the minimum command
+    out = {'heading.pulses': False, 'heading.adapt': False, 'heading.dead_fix': 0.0, 'heading.dead_imp': 0.0,
+           'heading.dead_same': 0.0, 'heading.ki': 0.0, 'heading.lead': 0.0, 'heading.u_min': 0.0, 'heading.u_min_floor': 0.0,
+           'heading.u_min_cap': 0.8}
+    out.update({f'heading.{k}': float(v) for k, v in found.items()})
+    return out
+
+
+def pid_plan(seed, starts=6):
+    """-> [(kind, test, value, note, candidate)]: from every starting angle each candidate makes the same turn to 90 deg,
+    in an order shuffled anew at each start (so battery and floor drift do not favour one of them)."""
+    import random
+    rng = random.Random(seed)
+    plan = []
+    for start in PI2_STARTS[:starts]:
+        order = list(CANDIDATES)
+        rng.shuffle(order)
+        for name in order:
+            plan += [('p', 'heading', start, 'setup', 'PDpulse'), ('p', 'heading', 90.0, 'pi/2', name)]
+    return plan
+
+
 def controller_version():
     """A short fingerprint of the control law that is actually installed and run."""
     import hashlib
@@ -246,6 +283,15 @@ def run_test(a, folder):
             import paths
             robot_settings.update(parse_changes([f'linear.{k}={float(v)!r}' for k, v in
                                                  paths.settings()['p_servo']['linear'].items()], axes))
+    candidate = getattr(a, 'candidate', '')
+    if candidate:
+        picked = candidate_settings(candidate)
+        robot_settings, profile_path = {}, None
+        for key, value in picked.items():
+            axis, _, name = key.partition('.')
+            if axis not in axes or name not in axes[axis]:
+                raise ValueError(f'candidate {candidate}: unknown coefficient {key}')
+            robot_settings[key] = value
     if kind == 'basic' and test == 'drive' and asked < 0:
         raise ValueError('the plain P controller cannot drive backwards (it would turn around)')
     if test == 'turn' and not 0 < abs(asked) <= LIMITS['turn_deg']:
@@ -339,7 +385,7 @@ def run_test(a, folder):
                        '-p', f'state_topic:={"/robot_pose" if frame == "map" else "/diff_cont/odom"}',
                        '-p', 'cmd_topic:=/cmd_vel_tracker', '-p', 'start_delay:=0.5']
         for name, value in dict(robot_settings, **changes).items():
-            command += ['-p', f'{name}:={float(value)!r}']
+            command += ['-p', f'{name}:={str(value).lower() if isinstance(value, bool) else repr(float(value))}']
 
         what = {'turn': f'turn {asked:+g} deg on the spot', 'heading': f'turn to heading {asked:g} deg',
                 'drive': f'drive {100 * asked:+g} cm'}[test]
@@ -494,7 +540,7 @@ def run_test(a, folder):
            'sideways_cm': f'{side:+.1f}' if test == 'drive' else '',
            'time_s': f'{last_motion - sent:.1f}' if moved else '', 'hand_value': '', 'hand_error': '',
            'changed': '; '.join(f'{k}={v:g}' for k, v in changes.items()),
-           'profile': os.path.basename(profile_path) if profile_path else '', 'controller_version': controller_version(),
+           'profile': f'candidate {candidate}' if candidate else (os.path.basename(profile_path) if profile_path else ''), 'controller_version': controller_version(),
            'kp': used[f'{axis}.kp'], 'lead': used[f'{axis}.lead'], 'u_max': used[f'{axis}.u_max'], 'tol': used[f'{axis}.tol'],
            'u_min_start': used[f'{axis}.u_min'], 'pulse_share': used[f'{axis}.pulse_share'],
            'learned_u_min': last[learned[0]] if last else '', 'learned_lead': last[learned[1]] if last else '',
@@ -530,12 +576,16 @@ def run_suite(a, folder):
     import copy
     if a.frame == 'auto':          # ONE frame for a whole series (auto per run once mixed the map and odometry frames)
         a.frame = 'odom'
-    if a.test == 'pi2':
-        plan = pi2_plan(a.compare) * max(1, a.repeat)
+    if a.test == 'pid':
+        plan = []
+        for k in range(max(1, a.repeat)):
+            plan += pid_plan(int(time.time()) + k, a.starts)
+    elif a.test == 'pi2':
+        plan = [(*row, '') for row in pi2_plan(a.compare)] * max(1, a.repeat)
     else:
-        plan = [(c, t, v, a.note) for c, t, v in suite_plan(a.quick)] * max(1, a.repeat)
+        plan = [(c, t, v, a.note, '') for c, t, v in suite_plan(a.quick)] * max(1, a.repeat)
     session = datetime.datetime.now().strftime('%m%d-%H%M%S')
-    reach = 100 * max([v for _, t, v, _ in plan if t == 'drive'], default=0)
+    reach = 100 * max([row[2] for row in plan if row[1] == 'drive'], default=0)
     print(f'SESSION {session}: {len(plan)} runs, roughly {len(plan) * 25 // 60 + 1} minutes.')
     if reach:
         print(f'The robot turns on the spot, drives up to {reach:.0f} cm ahead of where it starts and comes back. '
@@ -549,9 +599,12 @@ def run_suite(a, folder):
         print('cancelled, nothing moved')
         return 0
     done, code = 0, 0
-    for kind, test, value, note in plan:
+    for kind, test, value, note, candidate in plan:
         one = copy.copy(a)
         one.controller, one.test, one.value, one.session, one.yes, one.note = kind, test, value, session, True, note
+        one.candidate = candidate
+        if candidate:
+            print(f'\n[{candidate}]', end='')
         one.set = a.set if kind == 'p' else []
         one.last_status = None
         print(f'\n----- {done + 1}/{len(plan)} -----', flush=True)
@@ -580,7 +633,7 @@ def main(argv=None):
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), signal.default_int_handler)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('test', choices=['turn', 'heading', 'drive', 'suite', 'pi2', 'report', 'show', 'hand'])
+    ap.add_argument('test', choices=['turn', 'heading', 'drive', 'suite', 'pi2', 'pid', 'report', 'show', 'hand'])
     ap.add_argument('value', nargs='?', type=float)
     ap.add_argument('extra', nargs='?', type=float)
     ap.add_argument('--set', action='append', default=[], metavar='axis.name=value')
@@ -592,6 +645,8 @@ def main(argv=None):
     ap.add_argument('--quick', action='store_true', help='suite: a short series')
     ap.add_argument('--repeat', type=int, default=1, help='suite: run the whole series this many times')
     ap.add_argument('--session', default='')
+    ap.add_argument('--candidate', default='', help='one candidate of the P/PI/PID comparison: P, PI, PID, PDpulse')
+    ap.add_argument('--starts', type=int, default=6, help='pid: how many starting angles')
     ap.add_argument('--profile', default='')
     ap.add_argument('--compare', action='store_true', help='pi2: also run the plain P controller')
     a = ap.parse_args(argv)
@@ -614,7 +669,7 @@ def main(argv=None):
         import robot_report
         robot_report.make_report(folder)
         return 0
-    if a.test in ('suite', 'pi2'):
+    if a.test in ('suite', 'pi2', 'pid'):
         try:
             from lab3_controllers.servo import LINEAR_SERVO_DEFAULTS, SERVO_DEFAULTS
             parse_changes(a.set, {'heading': SERVO_DEFAULTS, 'linear': LINEAR_SERVO_DEFAULTS})

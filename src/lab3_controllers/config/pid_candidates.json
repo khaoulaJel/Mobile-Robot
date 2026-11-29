@@ -1,0 +1,31 @@
+{
+  "P": {
+    "kp": 3.6688,
+    "u_max": 0.7685,
+    "tol": 0.0074,
+    "accel": 1.6377,
+    "rate_filter": 0.5207,
+    "rest_rate": 0.02
+  },
+  "PI + minimum command": {
+    "kp": 1.7858,
+    "u_max": 0.8799,
+    "tol": 0.009,
+    "accel": 3.4876,
+    "rate_filter": 0.5076,
+    "rest_rate": 0.02,
+    "ki": 0.4268,
+    "u_min": 0.0645
+  },
+  "PID + minimum command": {
+    "kp": 5.4263,
+    "u_max": 0.5987,
+    "tol": 0.0043,
+    "accel": 5.0307,
+    "rate_filter": 0.9492,
+    "rest_rate": 0.02,
+    "ki": 2.7783,
+    "lead": 0.0469,
+    "u_min": 0.0383
+  }
+}

@@ -3,6 +3,8 @@
 
     python3 robot_path.py square --controller stop_turn
     python3 robot_path.py series --shapes square,circle_r50 --controllers stop_turn,polar,pure_pursuit,p_servo,symbolic
+    python3 robot_path.py lookahead --shapes square --values 0.06,0.1,0.14 --repeat 2
+                                                       pure pursuit with several look-ahead distances, in shuffled order
     python3 robot_path.py shapes                       list the shapes and the floor space each one needs
 
     --state auto|odom|fused   what the controller steers by. auto: fused (wheel odometry placed in the LiDAR map) when
@@ -130,7 +132,9 @@ def run_path(a, folder, controller, shape):
 
     from lab3_controllers.servo import MapOdomFusion
 
-    s = paths.settings(a.settings or paths.SETTINGS_FILE)[controller]
+    s = dict(paths.settings(a.settings or paths.SETTINGS_FILE)[controller])
+    if getattr(a, 'lookahead', 0) and controller == 'pure_pursuit':
+        s['lookahead'] = float(a.lookahead)
     paths.shape(shape)
     if controller == 'symbolic' and shape != paths.SYMBOLIC_SHAPE:
         raise ValueError(f'the symbolic controller exists only for {paths.SYMBOLIC_SHAPE}')
@@ -405,6 +409,51 @@ def series(a, folder):
     return code
 
 
+def lookahead_plan(shapes_wanted, values, repeat, seed):
+    """Every value on every shape, `repeat` times, the order of the values shuffled in every round."""
+    import random
+    rng = random.Random(seed)
+    plan = []
+    for _ in range(max(1, repeat)):
+        for shape in shapes_wanted:
+            order = list(values)
+            rng.shuffle(order)
+            plan += [(shape, v) for v in order]
+    return plan
+
+
+def lookahead_series(a, folder):
+    values = [float(v) for v in a.values.split(',') if v]
+    if not values or not all(0.03 <= v <= 0.3 for v in values):
+        raise ValueError('give look-ahead distances between 0.03 and 0.3 m')
+    plan = lookahead_plan([s for s in a.shapes.split(',') if s], values, a.repeat, int(time.time()))
+    a.session = a.session or datetime.datetime.now().strftime('%m%d-%H%M%S')
+    print(f'LOOK-AHEAD comparison {a.session}: {len(plan)} runs of pure_pursuit')
+    done = 0
+    for k, (shape, value) in enumerate(plan, 1):
+        room = paths.room_needed(shape)
+        print(f'\n----- {k}/{len(plan)}: {shape}, look-ahead {value:g} m -----')
+        print('free floor: ' + ', '.join(f'{n} {v:.2f} m' for n, v in room.items()))
+        if not a.yes:
+            answer = input('Robot on its start mark and area clear? [Enter = drive, s = skip, q = stop] ').strip().lower()
+            if answer.startswith('q'):
+                break
+            if answer.startswith('s'):
+                continue
+        one = copy.copy(a)
+        one.yes, one.lookahead, one.note = True, value, f'lookahead {value:g}'
+        status = run_path(one, folder, 'pure_pursuit', shape)
+        if status.split(':')[0] not in COMPLETED:
+            if a.yes or input(f'That run ended "{status}". Check the robot. Continue? [y/N] ').strip().lower() != 'y':
+                break
+        done += 1
+    print(f'\nlook-ahead comparison finished: {done}/{len(plan)} runs driven')
+    rt.try_report(folder)
+    import decide
+    print(decide.report(folder))
+    return 0 if done == len(plan) else 1
+
+
 def main(argv=None):
     for name in ('SIGTERM', 'SIGHUP'):
         if hasattr(signal, name):
@@ -419,6 +468,9 @@ def main(argv=None):
     ap.add_argument('--session', default='')
     ap.add_argument('--note', default='')
     ap.add_argument('--yes', action='store_true')
+    ap.add_argument('--values', default='0.06,0.1,0.14', help='lookahead: the distances to compare (m)')
+    ap.add_argument('--repeat', type=int, default=1)
+    ap.add_argument('--lookahead', type=float, default=0.0, help='pure_pursuit: use this look-ahead distance')
     a = ap.parse_args(argv)
     folder = os.environ.get('ROBOT_LOGBOOK') or os.path.expanduser('~/robot_logbook')
     if a.what == 'shapes':
@@ -430,6 +482,8 @@ def main(argv=None):
     try:
         if a.what == 'series':
             return series(a, folder)
+        if a.what == 'lookahead':
+            return lookahead_series(a, folder)
         status = run_path(a, folder, a.controller, a.what)
         if status != 'CANCELLED':
             rt.try_report(folder)

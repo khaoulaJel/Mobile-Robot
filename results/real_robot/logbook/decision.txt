@@ -1,0 +1,22 @@
+HEADING comparison (pi/2 turns of "robot.sh pid", all series pooled)
+  no comparison runs yet
+
+PATHS (completed runs, steering position; cm)
+  circle_r50  pure_pursuit                   2/2 runs  rms 0.08  worst 0.27  end 0.82  heading <= 0.07 deg  28 s
+  circle_r50  stop_turn                      2/2 runs  rms 0.15  worst 0.79  end 0.41  heading <= 0.25 deg  106 s
+  circle_r50  p_servo                        1/1 runs  rms 0.23  worst 0.66  end 0.73  heading <= 0.25 deg  152 s
+  circle_r50  -> no winner yet: 3 completed runs of at least two are needed
+  eight       pure_pursuit                   1/1 runs  rms 0.15  worst 0.36  end 0.35  heading <= 0.28 deg  24 s
+  eight       p_servo                        1/1 runs  rms 0.40  worst 2.16  end 0.23  heading <= 0.24 deg  114 s
+  eight       -> no winner yet: 3 completed runs of at least two are needed
+  rectangle   p_servo                        1/1 runs  rms 0.43  worst 0.88  end 0.85  heading <= 0.16 deg  49 s
+  rectangle   pure_pursuit                   1/1 runs  rms 0.76  worst 1.99  end 0.87  heading <= 0.12 deg  35 s
+  rectangle   -> no winner yet: 3 completed runs of at least two are needed
+  square      p_servo                        2/2 runs  rms 0.51  worst 1.06  end 0.61  heading <= 0.26 deg  43 s
+  square      pure_pursuit                   2/2 runs  rms 0.56  worst 1.69  end 0.33  heading <= 0.20 deg  34 s
+  square      stop_turn                      1/1 runs  rms 0.85  worst 1.50  end 1.08  heading <= 0.09 deg  35 s
+  square      polar                          1/1 runs  rms 1.20  worst 2.52  end 0.41  heading <= 0.27 deg  31 s
+  square      -> no winner yet: 3 completed runs of at least two are needed
+  triangle    p_servo                        1/1 runs  rms 0.50  worst 0.95  end 0.17  heading <= 0.22 deg  32 s
+  triangle    pure_pursuit                   1/1 runs  rms 0.62  worst 1.63  end 0.61  heading <= 0.20 deg  33 s
+  triangle    -> no winner yet: 3 completed runs of at least two are needed

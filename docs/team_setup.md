@@ -16,6 +16,7 @@ The robot side must have its driver built (our robot: `~/Mobile-Robot/pi_ws`, pr
 
 ## Every time
 ```bash
+bash ~/robot.sh campaign     # the present test plan, see next_session.md
 bash ~/robot.sh guide        # connect, checks, heading test, identification, drives, paths, report
 ```
 Only ONE person drives the robot at a time. Each computer keeps its own logbook in `~/robot_logbook`.
